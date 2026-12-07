@@ -1,0 +1,401 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    color: white;
+    background:
+        radial-gradient(ellipse at 20% 20%, #293e78 0%, transparent 40%),
+        radial-gradient(ellipse at 85% 30%, #49316f 0%, transparent 40%),
+        linear-gradient(135deg, #080d22, #111a3b, #10152f);
+    overflow-x: hidden;
+}
+
+/* STARS */
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    background-image:
+        radial-gradient(2px 2px at 10% 20%, #fff, transparent),
+        radial-gradient(2px 2px at 30% 70%, #fff, transparent),
+        radial-gradient(2px 2px at 65% 15%, #fff, transparent),
+        radial-gradient(2px 2px at 80% 60%, #fff, transparent),
+        radial-gradient(2px 2px at 50% 45%, #fff, transparent),
+        radial-gradient(2px 2px at 92% 25%, #fff, transparent);
+    background-size: 250px 250px;
+    opacity: .55;
+}
+
+/* HEADER */
+
+header {
+    height: 78px;
+    padding: 0 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: relative;
+    z-index: 2;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.logo span {
+    color: #75caff;
+}
+
+nav {
+    display: flex;
+    gap: 30px;
+}
+
+nav a {
+    color: #c5d2ef;
+    text-decoration: none;
+    font-size: 14px;
+    transition: .3s;
+}
+
+nav a:hover {
+    color: #80d4ff;
+}
+
+/* MAIN */
+
+main {
+    min-height: calc(100svh - 128px);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+    z-index: 1;
+}
+
+/* HERO */
+
+.hero {
+    text-align: center;
+    padding: 15px 20px 25px;
+}
+
+.hero-content {
+    max-width: 750px;
+    margin: auto;
+}
+
+.hero h1 {
+    font-size: clamp(38px, 5vw, 58px);
+    font-weight: 800;
+    letter-spacing: -1.5px;
+    margin-bottom: 12px;
+
+    background: linear-gradient(
+        90deg,
+        #ffffff,
+        #8bd8ff,
+        #c4a5ff
+    );
+
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.hero p {
+    color: #aabbe0;
+    font-size: 14px;
+}
+
+/* MODE SECTION */
+
+.mode-section {
+    padding: 15px 8% 35px;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.section-title h2 {
+    font-size: 21px;
+    font-weight: 500;
+    color: #c7d8ff;
+    letter-spacing: 2px;
+}
+
+/* CARDS */
+
+.mode-container {
+    max-width: 900px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 28px;
+}
+
+.mode-card {
+    min-height: 265px;
+    padding: 30px 25px;
+    text-align: center;
+    text-decoration: none;
+    color: white;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    border: 1px solid #ffffff20;
+    border-radius: 24px;
+
+    background: linear-gradient(
+        145deg,
+        #ffffff16,
+        #ffffff05
+    );
+
+    backdrop-filter: blur(16px);
+
+    box-shadow:
+        0 15px 40px #00000030,
+        inset 0 1px 0 #ffffff20;
+
+    transition: .4s ease;
+}
+
+.mode-card:hover {
+    transform: translateY(-8px);
+    border-color: #80caff80;
+
+    box-shadow:
+        0 20px 50px #398dff25,
+        0 0 25px #70baff20;
+}
+
+/* ICON */
+
+.mode-icon {
+    width: 75px;
+    height: 75px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 38px;
+    margin-bottom: 17px;
+    border-radius: 22px;
+
+    background: linear-gradient(
+        135deg,
+        #4caeff45,
+        #a06aff45
+    );
+
+    border: 1px solid #ffffff20;
+}
+
+.mode-card h3 {
+    font-size: 24px;
+    margin-bottom: 9px;
+}
+
+.mode-card p {
+    color: #aebfdf;
+    font-size: 13px;
+    margin-bottom: 23px;
+}
+
+/* PROFESSIONAL BUTTON */
+
+.mode-button {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 13px;
+
+    min-width: 175px;
+    padding: 13px 22px;
+
+    color: #fff;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: .5px;
+    text-decoration: none;
+
+    border: 1px solid #9bdcff65;
+    border-radius: 12px;
+
+    background: linear-gradient(
+        110deg,
+        #2879c9,
+        #6557c7,
+        #397fd0
+    );
+
+    background-size: 200% 100%;
+
+    box-shadow:
+        0 5px 18px #267dd955,
+        inset 0 1px 0 #ffffff40;
+
+    transition: .35s ease;
+    overflow: hidden;
+}
+
+/* Button shine */
+
+.mode-button::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -120%;
+    width: 60%;
+    height: 100%;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        #ffffff45,
+        transparent
+    );
+
+    transform: skewX(-25deg);
+    transition: .6s;
+}
+
+.mode-button:hover::before {
+    left: 150%;
+}
+
+.mode-button:hover {
+    background-position: 100% 0;
+    transform: translateY(-3px);
+
+    box-shadow:
+        0 9px 28px #328eff70,
+        0 0 15px #80caff35,
+        inset 0 1px 0 #ffffff55;
+}
+
+.mode-button:active {
+    transform: scale(.97);
+}
+
+.mode-button .arrow {
+    font-size: 18px;
+    transition: .3s;
+}
+
+.mode-button:hover .arrow {
+    transform: translateX(5px);
+}
+
+/* KIDS CARD */
+
+.kids-card {
+    background: linear-gradient(
+        145deg,
+        #287edc30,
+        #8165d930
+    );
+}
+
+/* PRO CARD */
+
+.pro-card {
+    background: linear-gradient(
+        145deg,
+        #292c6838,
+        #171d4438
+    );
+}
+
+/* ABOUT */
+
+.about {
+    display: none;
+}
+
+/* FOOTER */
+
+footer {
+    min-height: 50px;
+    text-align: center;
+    padding: 12px;
+    color: #7587b1;
+    font-size: 11px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 750px) {
+
+    header {
+        padding: 0 5%;
+    }
+
+    nav {
+        gap: 13px;
+    }
+
+    nav a {
+        font-size: 11px;
+    }
+
+    main {
+        min-height: auto;
+    }
+
+    .hero {
+        padding: 45px 20px 25px;
+    }
+
+    .hero h1 {
+        font-size: 36px;
+    }
+
+    .mode-section {
+        padding: 15px 7% 35px;
+    }
+
+    .mode-container {
+        grid-template-columns: 1fr;
+        max-width: 450px;
+        gap: 20px;
+    }
+
+    .mode-card {
+        min-height: 240px;
+    }
+}
+
+@media (max-width: 400px) {
+
+    .logo {
+        font-size: 20px;
+    }
+
+    nav {
+        gap: 9px;
+    }
+
+    nav a {
+        font-size: 10px;
+    }
+
+    .hero h1 {
+        font-size: 30px;
+    }
+}

@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080b36">
+  <title>Magic Board Pro</title>
+  <link rel="stylesheet" href="/css/pro.css">
+</head>
+<body>
+
+<div class="app-shell">
+
+  <!-- TOP BAR -->
+  <header class="topbar">
+
+    <div class="brand">
+      <div class="brand-mark">✦</div>
+      <div>
+        <h1>Magic Board</h1>
+        <span>PRO STUDIO</span>
+      </div>
+    </div>
+
+    <nav class="top-actions">
+
+      <button class="top-btn" id="homeBtn" title="Home">
+        <svg viewBox="0 0 24 24">
+          <path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-6v-7h-4v7H4a1 1 0 0 1-1-1z"/>
+        </svg>
+        <span>Home</span>
+      </button>
+
+      <!-- GAMES BUTTON -->
+      <a class="top-btn" id="gamesBtn"
+         href="../games/game.html"
+         title="game"
+         aria-label="game">
+        <span>🎮</span>
+        <span>Games</span>
+      </a>
+
+      <button class="top-btn" id="newBtn" title="New project">
+        <svg viewBox="0 0 24 24">
+          <path d="M12 5v14M5 12h14"/>
+        </svg>
+        <span>New</span>
+      </button>
+
+      <button class="top-btn" id="saveBtn" title="Save project">
+        <svg viewBox="0 0 24 24">
+          <path d="M5 3h12l3 3v15H4V3zM8 3v6h8V3M8 21v-8h8v8"/>
+        </svg>
+        <span>Save</span>
+      </button>
+
+      <button class="top-btn" id="importBtn" title="Import image">
+        <svg viewBox="0 0 24 24">
+          <rect x="3" y="4" width="18" height="16" rx="2"/>
+          <circle cx="8.5" cy="9" r="1.5"/>
+          <path d="m21 15-5-5L5 20"/>
+        </svg>
+        <span>Gallery</span>
+      </button>
+
+      <button class="top-btn" id="shareBtn" title="Share">
+        <svg viewBox="0 0 24 24">
+          <circle cx="18" cy="5" r="3"/>
+          <circle cx="6" cy="12" r="3"/>
+          <circle cx="18" cy="19" r="3"/>
+          <path d="m8.7 10.7 6.6-4.4m-6.6 9.4 6.6 2.6"/>
+        </svg>
+        <span>Share</span>
+      </button>
+
+    </nav>
+
+    <div class="top-right">
+
+      <button class="round-btn" id="themeBtn" title="Change theme" aria-label="Change theme">
+        <svg viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="4"/>
+          <path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/>
+        </svg>
+      </button>
+
+      <button class="language-btn" id="languageBtn">EN⌄</button>
+
+      <button class="round-btn menu-btn" id="menuBtn" title="Menu">
+        <svg viewBox="0 0 24 24">
+          <path d="M4 6h16M4 12h16M4 18h16"/>
+        </svg>
+      </button>
+
+    </div>
+  </header>
+
+  <!-- MAIN WORKSPACE -->
+  <main class="workspace">
+
+    <!-- LEFT TOOLS -->
+    <aside class="panel tools-panel">
+
+      <div class="panel-heading">
+        <div class="heading-icon pink">
+          <svg viewBox="0 0 24 24">
+            <path d="m4 20 4.5-1 11-11a3 3 0 0 0-4.5-4.5l-11 11zM13.5 5.5l5 5"/>
+          </svg>
+        </div>
+        <div>
+          <h2>Drawing Tools</h2>
+          <small>Choose your creative tool</small>
+        </div>
+      </div>
+
+      <div class="tools-scroll">
+
+        <div class="tool-section-title">BRUSHES & PENS</div>
+
+        <div class="tool-list" id="brushTools">
+
+          <button class="tool-item active" data-tool="brush">
+            <span class="tool-art brush-art"><i></i></span>
+            <span class="tool-copy"><b>Brush</b><small>Soft artistic strokes</small></span>
+          </button>
+
+          <button class="tool-item" data-tool="pencil">
+            <span class="tool-art pencil-art"><i></i></span>
+            <span class="tool-copy"><b>Pencil</b><small>Fine sketch lines</small></span>
+          </button>
+
+          <button class="tool-item" data-tool="marker">
+            <span class="tool-art marker-art"><i></i></span>
+            <span class="tool-copy"><b>Marker</b><small>Bold color strokes</small></span>
+          </button>
+
+          <button class="tool-item" data-tool="neon">
+            <span class="tool-art neon-art"><i></i></span>
+            <span class="tool-copy"><b>Neon Pen</b><small>Glowing light effect</small></span>
+          </button>
+
+          <button class="tool-item" data-tool="spray">
+            <span class="tool-art spray-art"><i></i></span>
+            <span class="tool-copy"><b>Spray</b><small>Airbrush texture</small></span>
+          </button>
+
+          <button class="tool-item" data-tool="calligraphy">
+            <span class="tool-art calligraphy-art"><i></i></span>
+            <span class="tool-copy"><b>Calligraphy</b><small>Elegant lettering</small></span>
+          </button>
+
+          <button class="tool-item" data-tool="eraser">
+            <span class="tool-art eraser-art"><i></i></span>
+            <span class="tool-copy"><b>Eraser</b><small>Remove drawing</small></span>
+          </button>
+
+          <button class="tool-item" data-tool="fill">
+            <span class="tool-art fill-art"><i></i></span>
+            <span class="tool-copy"><b>Fill</b><small>Canvas background</small></span>
+          </button>
+
+        </div>
+
+        <div class="tool-section-title">SHAPES & DESIGN</div>
+
+        <button class="tool-item category-item" id="shapesToggle">
+          <span class="tool-art shape-art">⬡</span>
+          <span class="tool-copy"><b>Shapes</b><small>Geometric collection</small></span>
+          <span class="chevron">⌄</span>
+        </button>
+
+        <div class="shape-menu" id="shapeMenu">
+
+          <button class="shape-option" data-shape="line"><svg viewBox="0 0 32 32"><path d="M5 26 27 6"/></svg><span>Line</span></button>
+          <button class="shape-option" data-shape="arrow"><svg viewBox="0 0 32 32"><path d="M4 25 26 7M16 7h10v10"/></svg><span>Arrow</span></button>
+          <button class="shape-option" data-shape="rectangle"><svg viewBox="0 0 32 32"><rect x="5" y="8" width="22" height="16" rx="1"/></svg><span>Rectangle</span></button>
+          <button class="shape-option" data-shape="rounded"><svg viewBox="0 0 32 32"><rect x="5" y="8" width="22" height="16" rx="5"/></svg><span>Rounded</span></button>
+          <button class="shape-option" data-shape="square"><svg viewBox="0 0 32 32"><rect x="7" y="7" width="18" height="18"/></svg><span>Square</span></button>
+          <button class="shape-option" data-shape="circle"><svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="10"/></svg><span>Circle</span></button>
+          <button class="shape-option" data-shape="ellipse"><svg viewBox="0 0 32 32"><ellipse cx="16" cy="16" rx="12" ry="8"/></svg><span>Ellipse</span></button>
+          <button class="shape-option" data-shape="triangle"><svg viewBox="0 0 32 32"><path d="M16 5 28 26H4Z"/></svg><span>Triangle</span></button>
+          <button class="shape-option" data-shape="rightTriangle"><svg viewBox="0 0 32 32"><path d="M6 5v22h22Z"/></svg><span>Right triangle</span></button>
+          <button class="shape-option" data-shape="diamond"><svg viewBox="0 0 32 32"><path d="m16 4 12 12-12 12L4 16Z"/></svg><span>Diamond</span></button>
+          <button class="shape-option" data-shape="pentagon"><svg viewBox="0 0 32 32"><path d="m16 4 12 9-5 15H9L4 13Z"/></svg><span>Pentagon</span></button>
+          <button class="shape-option" data-shape="hexagon"><svg viewBox="0 0 32 32"><path d="m9 5 14 0 7 11-7 11H9L2 16Z"/></svg><span>Hexagon</span></button>
+          <button class="shape-option" data-shape="star"><svg viewBox="0 0 32 32"><path d="m16 3 4 9 10 1-7.5 7 2 10L16 25l-8.5 5 2-10L2 13l10-1Z"/></svg><span>Star</span></button>
+          <button class="shape-option" data-shape="heart"><svg viewBox="0 0 32 32"><path d="M16 27S3 19 3 10a6 6 0 0 1 11-3l2 3 2-3a6 6 0 0 1 11 3c0 9-13 17-13 17Z"/></svg><span>Heart</span></button>
+          <button class="shape-option" data-shape="polygon"><svg viewBox="0 0 32 32"><path d="m16 3 9 4 5 9-5 9-9 4-9-4-5-9 5-9Z"/></svg><span>Polygon</span></button>
+
+        </div>
+
+        <div class="tool-section-title">CREATIVE TOOLS</div>
+
+        <div class="tool-list">
+
+          <button class="tool-item" data-tool="text">
+            <span class="tool-art text-art">T</span>
+            <span class="tool-copy"><b>Text</b><small>Typography studio</small></span>
+          </button>
+
+          <button class="tool-item" data-tool="eyedropper">
+            <span class="tool-art drop-art">◉</span>
+            <span class="tool-copy"><b>Color Picker</b><small>Pick canvas color</small></span>
+          </button>
+
+          <button class="tool-item" data-tool="move">
+            <span class="tool-art move-art">✥</span>
+            <span class="tool-copy"><b>Move</b><small>Move objects</small></span>
+          </button>
+
+          <button class="tool-item" data-tool="gradient">
+            <span class="tool-art gradient-art">◒</span>
+            <span class="tool-copy"><b>Gradient</b><small>Color transitions</small></span>
+          </button>
+
+        </div>
+      </div>
+
+      <div class="tools-footer">
+        <span class="sparkle">✦</span>
+        <div><b>Let's Create</b><small>Something Magical</small></div>
+        <span class="sparkle">✧</span>
+      </div>
+
+    </aside>
+
+    <!-- CENTER CANVAS -->
+    <section class="center-stage">
+
+      <div class="canvas-topline">
+
+        <div class="document-name">
+          <span class="live-dot"></span>
+          <span id="projectName">Untitled Artwork</span>
+          <button id="renameBtn" title="Rename" aria-label="Rename">
+            <svg viewBox="0 0 24 24">
+              <path d="m4 16-.8 4.8L8 20l11-11-4-4Z"/>
+              <path d="m13.5 6.5 4 4"/>
+            </svg>
+          </button>
+        </div>
+
+        <div class="canvas-actions">
+          <button id="gridBtn" title="Toggle grid" aria-label="Toggle grid">
+            <svg viewBox="0 0 24 24">
+              <rect x="3" y="3" width="18" height="18" rx="2"/>
+              <path d="M9 3v18M15 3v18M3 9h18M3 15h18"/>
+            </svg>
+          </button>
+
+          <button id="fullscreenBtn" title="Fullscreen" aria-label="Fullscreen">
+            <svg viewBox="0 0 24 24">
+              <path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/>
+            </svg>
+          </button>
+        </div>
+
+      </div>
+
+      <div class="canvas-frame" id="canvasFrame">
+
+        <div class="canvas-grid" id="canvasGrid"></div>
+
+        <canvas id="drawingCanvas" width="1600" height="1000"></canvas>
+
+       
+        <div class="canvas-zoom">
+          <button id="zoomOut">−</button>
+          <span id="zoomValue">100%</span>
+          <button id="zoomIn">＋</button>
+          <button id="fitBtn" title="Fit canvas">⛶</button>
+        </div>
+
+      </div>
+
+      <div class="canvas-status">
+        <span><i class="status-dot"></i> Ready to create</span>
+        <span id="canvasSize">1600 × 1000 px</span>
+        <span id="activeToolLabel">Brush selected</span>
+      </div>
+
+      <!-- BOTTOM ACTION BAR -->
+      <div class="bottom-toolbar">
+
+        <button class="action-btn" id="undoBtn">
+          <span>↶</span><small>Undo</small>
+        </button>
+
+        <button class="action-btn" id="redoBtn">
+          <span>↷</span><small>Redo</small>
+        </button>
+
+        <button class="action-btn" id="clearBtn">
+          <span>▤</span><small>Clear All</small>
+        </button>
+
+        <div class="toolbar-separator"></div>
+
+        <button class="action-btn" id="zoomInBottom">
+          <span>⌕＋</span><small>Zoom In</small>
+        </button>
+
+        <button class="action-btn" id="zoomOutBottom">
+          <span>⌕−</span><small>Zoom Out</small>
+        </button>
+
+        <button class="action-btn" id="layersFocusBtn">
+          <span>◈</span><small>Layers</small>
+        </button>
+
+        <button class="action-btn" id="exportBtn">
+          <span>⇩</span><small>Export</small>
+        </button>
+
+      </div>
+
+    </section>
+
+    <!-- RIGHT STUDIO -->
+    <aside class="right-studio">
+
+      <section class="panel studio-panel colors-panel">
+
+        <div class="panel-heading compact-heading">
+          <div class="heading-icon rainbow">◉</div>
+          <div><h2>Color Studio</h2><small>Build your palette</small></div>
+          <button class="collapse-btn">⌃</button>
+        </div>
+
+        <div class="color-studio-content">
+
+          <div class="color-wheel-wrap">
+            <input type="color" id="colorPicker" value="#23c9ff" title="Choose color">
+            <div class="current-color" id="currentColor"></div>
+          </div>
+
+          <div class="swatches" id="swatches">
+            <button style="--swatch:#ff3d6e" data-color="#ff3d6e"></button>
+            <button style="--swatch:#ff9f35" data-color="#ff9f35"></button>
+            <button style="--swatch:#ffe34d" data-color="#ffe34d"></button>
+            <button style="--swatch:#47e477" data-color="#47e477"></button>
+            <button style="--swatch:#19d5c5" data-color="#19d5c5"></button>
+            <button style="--swatch:#28a9ff" data-color="#28a9ff"></button>
+            <button style="--swatch:#825cff" data-color="#825cff"></button>
+            <button style="--swatch:#e65bff" data-color="#e65bff"></button>
+            <button style="--swatch:#ffffff" data-color="#ffffff"></button>
+            <button style="--swatch:#17172c" data-color="#17172c"></button>
+          </div>
+
+          <div class="color-code">
+            <span>HEX</span>
+            <input id="hexColor" value="#23C9FF" maxlength="7">
+            <button id="addColorBtn" title="Add to palette">＋</button>
+          </div>
+
+          <label class="range-label">Opacity <b id="opacityValue">100%</b></label>
+          <input type="range" id="opacityRange" min="1" max="100" value="100">
+
+        </div>
+      </section>
+
+      <section class="panel studio-panel brush-panel">
+
+        <div class="panel-heading compact-heading">
+          <div class="heading-icon purple">✧</div>
+          <div><h2>Brush Settings</h2><small>Fine-tune your strokes</small></div>
+          <button class="collapse-btn">⌃</button>
+        </div>
+
+        <div class="settings-content">
+
+          <label class="range-label">Size <b id="sizeValue">12 px</b></label>
+          <input type="range" id="sizeRange" min="1" max="100" value="12">
+
+          <label class="range-label">Brush Style</label>
+
+          <div class="style-options">
+            <button class="style-option selected" data-style="solid">━━━━</button>
+            <button class="style-option" data-style="dash">- - - -</button>
+            <button class="style-option" data-style="dot">••••</button>
+            <button class="style-option" data-style="soft">〰</button>
+          </div>
+
+          <label class="range-label">Blur <b id="blurValue">0 px</b></label>
+          <input type="range" id="blurRange" min="0" max="30" value="0">
+
+          <label class="range-label">Smoothing <b id="smoothValue">50%</b></label>
+          <input type="range" id="smoothRange" min="0" max="100" value="50">
+
+        </div>
+      </section>
+
+      <section class="panel studio-panel background-panel">
+
+        <div class="panel-heading compact-heading">
+          <div class="heading-icon gold">▧</div>
+          <div><h2>Canvas Background</h2><small>Choose your atmosphere</small></div>
+        </div>
+
+        <div class="background-options">
+          <button class="bg-option bg-white selected" data-bg="#ffffff" title="White"></button>
+          <button class="bg-option bg-dark" data-bg="#10152f" title="Dark"></button>
+          <button class="bg-option bg-lavender" data-bg="#e8ddff" title="Lavender"></button>
+          <button class="bg-option bg-sky" data-bg="#dff5ff" title="Sky"></button>
+          <button class="bg-option bg-pink" data-bg="#ffe0ef" title="Pink"></button>
+          <button class="bg-option bg-transparent" data-bg="transparent" title="Transparent"></button>
+        </div>
+
+      </section>
+
+      <section class="panel studio-panel layers-panel" id="layersPanel">
+
+        <div class="panel-heading compact-heading">
+          <div class="heading-icon cyan">◈</div>
+          <div><h2>Layers</h2><small>Organize your artwork</small></div>
+          <button class="add-layer-btn" id="addLayerBtn">＋</button>
+        </div>
+
+        <div class="layer-list" id="layerList">
+
+          <div class="layer-row active">
+            <span class="layer-eye">◉</span>
+            <span class="layer-thumb"></span>
+            <span class="layer-name">Layer 1</span>
+            <span class="layer-more">•••</span>
+          </div>
+
+        </div>
+      </section>
+
+      <div class="export-actions">
+        <button class="export-primary" id="exportPngBtn">
+          <span>⇩</span> Export PNG
+        </button>
+
+        <button class="export-secondary" id="saveProjectBottom">
+          <span>▣</span> Save Project
+        </button>
+      </div>
+
+    </aside>
+
+  </main>
+
+  <input type="file" id="imageInput" accept="image/*" hidden>
+  <div class="toast" id="toast"></div>
+
+</div>
+
+<script src="../js/pro.js"></script>
+
+</body>
+</html>

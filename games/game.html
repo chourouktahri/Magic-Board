@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#071d50">
+  <title>Magic Board — Games</title>
+  <link rel="stylesheet" href="game.css">
+  <script src="game.js" defer></script>
+</head>
+<body>
+  <div class="ambient ambient-one" aria-hidden="true"></div>
+  <div class="ambient ambient-two" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <a class="brand" href="../games/game.html"><span class="brand-symbol">✦</span><span>Magic Board</span></a>
+    <div class="nav-actions">
+      <span class="nav-caption">PLAYGROUND</span>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle theme">☼</button>
+      <a class="studio-link" href="../Pro/pro.html"><span>⌂</span> Back to Studio</a>
+    </div>
+  </header>
+
+  <main class="page">
+    <section id="homeView" class="view">
+      <div class="hero">
+        <div class="hero-copy">
+          <span class="eyebrow"><i></i> YOUR CREATIVE PLAYGROUND</span>
+          <h1>Play. Explore. <span>Shine.</span></h1>
+          <p>Discover colorful challenges, clever puzzles and little adventures made for curious minds.</p>
+          <div class="hero-tags"><span>✦ 9 mini games</span><span>♡ Creative & fun</span><span>⌁ Play at your pace</span></div>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="orbit orbit-a"></div><div class="orbit orbit-b"></div>
+          <span class="float-icon icon-butterfly">🦋</span><span class="float-icon icon-star">⭐</span>
+          <span class="float-icon icon-palette">🎨</span><span class="float-icon icon-puzzle">🧩</span>
+          <div class="hero-center">✦<small>MAGIC<br>TIME</small></div>
+        </div>
+      </div>
+
+      <div class="section-head">
+        <div><span class="eyebrow">CHOOSE YOUR ADVENTURE</span><h2>Game collection</h2></div>
+        <div class="game-total"><b>09</b><span>GAMES<br>TO PLAY</span></div>
+      </div>
+
+      <div class="filters" role="group" aria-label="Filter games">
+        <button class="filter-btn active" type="button" data-filter="all">All games <span>9</span></button>
+        <button class="filter-btn" type="button" data-filter="creative">Creative</button>
+        <button class="filter-btn" type="button" data-filter="brain">Brain games</button>
+        <button class="filter-btn" type="button" data-filter="puzzle">Puzzles</button>
+      </div>
+
+      <div class="game-grid" id="gameGrid">
+        <button class="game-card" type="button" data-open-game="dots" data-category="brain">
+          <span class="game-visual visual-dots"><svg viewBox="0 0 220 130"><path d="M33 69 Q65 5 108 57 Q150 5 187 69 Q150 124 108 81 Q65 126 33 69Z" fill="none" stroke="#438ce0" stroke-width="3" stroke-dasharray="5 6"/><g fill="#fff" stroke="#438ce0" stroke-width="2"><circle cx="33" cy="69" r="12"/><circle cx="108" cy="57" r="12"/><circle cx="187" cy="69" r="12"/><circle cx="108" cy="81" r="12"/></g><g fill="#205ba6" font-size="12" font-weight="bold" text-anchor="middle"><text x="33" y="73">1</text><text x="108" y="61">2</text><text x="187" y="73">3</text><text x="108" y="85">4</text></g></svg><span class="visual-badge">LOGIC</span></span>
+          <span class="card-info"><span class="card-kicker">01 · BRAIN</span><strong>Connect the Dots</strong><small>Follow the numbers and reveal a hidden picture.</small><span class="play-link">PLAY GAME <b>↗</b></span></span>
+        </button>
+
+        <button class="game-card" type="button" data-open-game="coloring" data-category="creative">
+          <span class="game-visual visual-color"><span>🦋</span><span>🌸</span><span>🎨</span><span class="visual-badge">ART STUDIO</span></span>
+          <span class="card-info"><span class="card-kicker">02 · CREATIVE</span><strong>Coloring Studio</strong><small>Choose a picture, then paint it your way.</small><span class="play-link">PLAY GAME <b>↗</b></span></span>
+        </button>
+
+        <button class="game-card" type="button" data-open-game="numbers" data-category="creative">
+          <span class="game-visual visual-numbers"><span>1</span><span>2</span><span>3</span><span>4</span><span class="visual-badge">COLOR CODE</span></span>
+          <span class="card-info"><span class="card-kicker">03 · CREATIVE</span><strong>Color by Numbers</strong><small>Match each number with its special color.</small><span class="play-link">PLAY GAME <b>↗</b></span></span>
+        </button>
+
+        <button class="game-card" type="button" data-open-game="memory" data-category="brain">
+          <span class="game-visual visual-memory"><span>🌙</span><span>🦊</span><span>🌙</span><span>?</span><span class="visual-badge">MEMORY</span></span>
+          <span class="card-info"><span class="card-kicker">04 · BRAIN</span><strong>Memory Match</strong><small>Flip the cards and find all matching pairs.</small><span class="play-link">PLAY GAME <b>↗</b></span></span>
+        </button>
+
+        <button class="game-card" type="button" data-open-game="puzzle" data-category="puzzle">
+          <span class="game-visual visual-puzzle"><span>🧩</span><span>🌈</span><span>🧩</span><span class="visual-badge">3 × 3 PUZZLE</span></span>
+          <span class="card-info"><span class="card-kicker">05 · PUZZLE</span><strong>Picture Puzzle</strong><small>Put the mixed picture tiles back in order.</small><span class="play-link">PLAY GAME <b>↗</b></span></span>
+        </button>
+
+        <button class="game-card" type="button" data-open-game="pattern" data-category="brain">
+          <span class="game-visual visual-pattern"><span>🔵</span><span>🟣</span><span>🔵</span><span>?</span><span class="visual-badge">THINK FAST</span></span>
+          <span class="card-info"><span class="card-kicker">06 · BRAIN</span><strong>Pattern Quest</strong><small>Spot the pattern and choose what comes next.</small><span class="play-link">PLAY GAME <b>↗</b></span></span>
+        </button>
+
+        <button class="game-card" type="button" data-open-game="odd" data-category="brain">
+          <span class="game-visual visual-odd"><span>🍓</span><span>🍓</span><span>🍋</span><span>🍓</span><span class="visual-badge">EAGLE EYES</span></span>
+          <span class="card-info"><span class="card-kicker">07 · BRAIN</span><strong>Find the Odd One</strong><small>Look carefully and find the one that is different.</small><span class="play-link">PLAY GAME <b>↗</b></span></span>
+        </button>
+
+        <button class="game-card" type="button" data-open-game="count" data-category="brain">
+          <span class="game-visual visual-count"><span>🐠 🐠</span><span>🐠 🐠</span><span>🐠</span><span class="visual-badge">COUNTING</span></span>
+          <span class="card-info"><span class="card-kicker">08 · BRAIN</span><strong>Count & Choose</strong><small>Count the objects and select the right answer.</small><span class="play-link">PLAY GAME <b>↗</b></span></span>
+        </button>
+
+        <button class="game-card" type="button" data-open-game="maze" data-category="puzzle">
+          <span class="game-visual visual-maze"><span>↗</span><span>✦</span><span>↘</span><span class="visual-badge">ADVENTURE</span></span>
+          <span class="card-info"><span class="card-kicker">09 · PUZZLE</span><strong>Little Maze</strong><small>Find your way through the maze to the star.</small><span class="play-link">PLAY GAME <b>↗</b></span></span>
+        </button>
+      </div>
+    </section>
+
+    <section id="gameView" class="view game-view" hidden>
+      <button class="back-link" type="button" data-go-home>← Back to games</button>
+      <div id="gameContent"></div>
+    </section>
+  </main>
+
+  <footer><span>✦</span> Magic Board <i>·</i> Make every moment colorful</footer>
+</body>
+</html>

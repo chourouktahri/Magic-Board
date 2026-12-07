@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#08245b">
+  <title>Kids Color Play — Magic Board</title>
+  <link rel="stylesheet" href="/Kids_Coloring_Game/css/Kcss.css">
+  <script src="/Kids_Coloring_Game/js/config.js" defer></script>
+  <script src="/Kids_Coloring_Game/js/app.js" defer></script>
+</head>
+<body class="kids-theme">
+  <header class="topbar">
+    <a class="brand" href="../Kids_Coloring_Game/kgame.html"><span class="brand-mark">✦</span><span>Magic Board</span></a>
+    <div class="top-actions">
+      <span class="top-label">COLORING GAME</span>
+      <a class="studio-link" href="../kids/kids-board.html">⌂ <span>Studio</span></a>
+    </div>
+  </header>
+
+  <main class="app-shell">
+    <section id="galleryView" class="gallery-view">
+      <div class="hero">
+        <div class="hero-copy">
+          <span class="eyebrow">✦ A LITTLE COLORING ADVENTURE</span>
+          <h1>Kids Color Play<br><span>Coloring Game</span></h1>
+          <p>Choose one of the six pictures and bring it to life with your colors.</p>
+          <div class="hero-chips"><span>6 pictures</span><span>Color palette</span><span>Save your art</span></div>
+        </div>
+        <div class="hero-decoration" aria-hidden="true">
+          <span class="decoration-main">🎨</span>
+          <span class="decoration-one">✦</span><span class="decoration-two">🖌️</span>
+          <span class="decoration-three">●</span><span class="decoration-four">✿</span>
+        </div>
+      </div>
+
+      <div class="section-header">
+        <div><span class="eyebrow">YOUR COLORING BOOK</span><h2>Choose your picture</h2></div>
+        <span class="count-badge">06 <small>PICTURES</small></span>
+      </div>
+      <div class="picture-grid" id="galleryGrid"></div>
+      <p class="gallery-note">✦ Your coloring is saved in this browser on this device.</p>
+    </section>
+
+    <section id="playerView" class="player-view" hidden>
+      <div class="player-heading">
+        <button class="back-button" id="backToGallery" type="button">← All pictures</button>
+        <div class="picture-heading"><span class="eyebrow">COLORING CANVAS</span><h2 id="pageTitle">Picture</h2><p id="pageSubtitle"></p></div>
+        <div class="heading-actions"><button id="undoBtn" class="square-btn" type="button" title="Undo">↶</button><button id="redoBtn" class="square-btn" type="button" title="Redo">↷</button></div>
+      </div>
+
+      <div class="studio-layout">
+        <aside class="tool-panel">
+          <div class="panel-title">TOOLS <span>✦</span></div>
+          <div class="tool-buttons">
+            <button id="brushTool" class="tool-button active" type="button"><span>🖌️</span><b>Brush</b></button>
+            <button id="eraserTool" class="tool-button" type="button"><span>◇</span><b>Eraser</b></button>
+          </div>
+          <div class="tool-divider"></div>
+          <label class="range-label" for="brushSize"><span>Brush size</span><b id="brushSizeValue">12px</b></label>
+          <input id="brushSize" type="range" min="3" max="34" value="12">
+          <div class="tool-divider"></div>
+          <div class="panel-title">CANVAS <span>⌕</span></div>
+          <div class="zoom-controls"><button id="zoomOut" type="button">−</button><span id="zoomValue">100%</span><button id="zoomIn" type="button">+</button></div>
+          <button id="clearBtn" class="wide-tool" type="button">⌫ Clear picture</button>
+        </aside>
+
+        <section class="canvas-column">
+          <div class="canvas-topline"><span>✦ Take your time and have fun</span><span id="artistName"></span></div>
+          <div class="canvas-viewport">
+            <div class="canvas-wrap" id="canvasWrap">
+              <img id="referenceImage" alt="Coloring page">
+              <canvas id="paintCanvas" aria-label="Draw your colors over the coloring picture"></canvas>
+            </div>
+          </div>
+          <div class="canvas-footer"><span>Use your mouse, finger or stylus to color.</span><span>✦ Your work auto-saves</span></div>
+        </section>
+
+        <aside class="palette-panel">
+          <div class="panel-title">COLOR PALETTE <span>◉</span></div>
+          <div class="palette-grid" id="palette"></div>
+          <div class="selected-color"><i></i><span>Tap a color to use it</span></div>
+          <div class="palette-hint">Pick a shade, then paint directly on the picture.</div>
+          <div class="tool-divider"></div>
+          <button id="downloadBtn" class="export-button" type="button">↓ Download Artwork</button>
+          <button id="printBtn" class="print-button" type="button">▤ Print / Save PDF</button>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <footer>MAGIC BOARD <span>✦</span> MAKE SOMETHING COLORFUL</footer>
+</body>
+</html>
